@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Image } from 'expo-image';
 import { useTheme } from '@react-navigation/native';
 
@@ -89,6 +89,13 @@ export function ProductDetailsScreen() {
                     title={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
                     onPress={() => toggleFavorite(data.id)}
                 />
+
+                <AppButton
+                    title="Открыть карту магазина"
+                    variant="outline"
+                    onPress={() => router.navigate('/(tabs)/map')}
+                />
+
             </View>
         </Screen>
     );
